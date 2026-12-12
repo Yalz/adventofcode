@@ -45,6 +45,7 @@ class WanderingGuard:
 	direction = Direction()
 	alternate_routes = 0
 	alternate_grids = []
+	alternate_pos = []
 
 	def __init__(self, grid: [[]]):
 		self.grid = np.array(grid)
@@ -80,12 +81,17 @@ class WanderingGuard:
 			alternate.direction = copy.deepcopy(self.direction)
 			alternate.grid = copy.deepcopy(self.grid)
 			block_pos = np.add(current_position, alternate.direction.current_direction)
+
+			if any((block_pos == x).all() for x in self.alternate_pos):
+				return
+
 			alternate.grid[block_pos[0], block_pos[1]] = 'O'
 			alternate.grid[current_position[0], current_position[1]] = '+'
 			alternate.current_position = np.subtract(alternate.current_position, alternate.direction.current_direction)
 			alternate.direction.turn()
 
 			if alternate.wander(False):
+				self.alternate_pos.append(block_pos)
 				self.alternate_routes = alternate.alternate_routes + 1
 				self.alternate_grids.append(alternate.grid)
 

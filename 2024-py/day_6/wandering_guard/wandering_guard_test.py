@@ -38,6 +38,8 @@ def test_input():
     guard = WanderingGuard(grid)
     guard.wander()
 
+    assert guard.alternate_routes == 1724
+
     print("Part 1: ", guard.steps_taken())
     print("Part 2: ", guard.alternate_routes)
 
