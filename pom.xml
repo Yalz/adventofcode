@@ -12,6 +12,7 @@
     <modules>
         <module>advent-of-code-2022-java</module>
         <module>2023-java</module>
+        <module>2026-java</module>
     </modules>
 
 </project>
